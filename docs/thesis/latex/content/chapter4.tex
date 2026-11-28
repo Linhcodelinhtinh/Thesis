@@ -100,26 +100,26 @@ Hiệu năng thực thi được lượng hóa qua ba chỉ số: chỉ số th�
 Thực nghiệm trực tiếp với hai adapter F0 và F1 trên 20 trạng thái unseen của tác vụ một chu kỳ T1 và ba chu kỳ T3 cho thấy những sự khác biệt rõ rệt.
 \begin{table}[htbp]
 \centering\small
-\caption{So sánh hiệu năng vòng kín giữa F0 và F1 trên SmolVLA và X-VLA (40 cặp unseen)}
+\caption{So sánh hiệu năng vòng kín giữa F0 và F1 trên SmolVLA và X-VLA}
 \label{tab:e2-comparison}
 \label{tab:e2-unseen-results}
 \label{tab:xvla-e2-results}
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{|l|l|l|r|r|r|r|}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|l|c|c|c|c|c|}
 \hline
-\textbf{Kiến trúc} & \textbf{Tác vụ} & \textbf{Điều kiện} & \shortstack{\textbf{Thành công}\\\textbf{(SR)}} & \shortstack{\textbf{SCR}\\\textbf{trung bình}} & \shortstack{\textbf{Vi phạm}\\\textbf{overshoot}} & \shortstack{\textbf{Không đạt}\\\textbf{mốc nào}} \\ \hline
-\multirow{6}{*}{SmolVLA} & \multirow{2}{*}{T1} & F0 & 3/20 & 0,250 & 2/20 & 15/20 \\ \cline{3-7}
-        &    & F1 & 0/20 & 0,050 & 1/20 & 19/20 \\ \cline{2-7}
-        & \multirow{2}{*}{T3} & F0 & 1/20 & 0,167 & 0/20 & 15/20 \\ \cline{3-7}
-        &    & F1 & 0/20 & 0,033 & 0/20 & 18/20 \\ \cline{2-7}
-        & \multirow{2}{*}{\textbf{Tổng}} & \textbf{F0} & \textbf{4/40} & \textbf{0,208} & \textbf{2/40} & \textbf{30/40} \\ \cline{3-7}
-        &               & \textbf{F1} & \textbf{0/40} & \textbf{0,042} & \textbf{1/40} & \textbf{37/40} \\ \hline
-\multirow{6}{*}{X-VLA}   & \multirow{2}{*}{T1} & F0 & 0/20 & 0,500 & 10/20 & 10/20 \\ \cline{3-7}
-        &    & F1 & 0/20 & 0,600 & 12/20 & 8/20 \\ \cline{2-7}
-        & \multirow{2}{*}{T3} & F0 & 0/20 & 0,200 & 1/20 & 10/20 \\ \cline{3-7}
-        &    & F1 & 0/20 & 0,383 & 4/20 & 8/20 \\ \cline{2-7}
-        & \multirow{2}{*}{\textbf{Tổng}} & \textbf{F0} & \textbf{0/40} & \textbf{0,350} & \textbf{11/40} & \textbf{20/40} \\ \cline{3-7}
-        &               & \textbf{F1} & \textbf{0/40} & \textbf{0,492} & \textbf{16/40} & \textbf{16/40} \\ \hline
+\textbf{Kiến trúc} & \textbf{Tác vụ} & \textbf{Điều kiện} & \shortstack{\textbf{Thành công}\\\textbf{(SR)}} & \shortstack{\textbf{SCR}\\\textbf{trung bình}} & \shortstack{\textbf{Vi phạm}\\\textbf{overshoot}} \\ \hline
+\multirow{6}{*}{SmolVLA} & \multirow{2}{*}{T1} & F0 & 3/20 & 0,250 & 2/20 \\ \cline{3-6}
+        &    & F1 & 0/20 & 0,050 & 1/20 \\ \cline{2-6}
+        & \multirow{2}{*}{T3} & F0 & 1/20 & 0,167 & 0/20 \\ \cline{3-6}
+        &    & F1 & 0/20 & 0,033 & 0/20 \\ \cline{2-6}
+        & \multirow{2}{*}{\textbf{Tổng}} & \textbf{F0} & \textbf{4/40} & \textbf{0,208} & \textbf{2/40} \\ \cline{3-6}
+        &               & \textbf{F1} & \textbf{0/40} & \textbf{0,042} & \textbf{1/40} \\ \hline
+\multirow{6}{*}{X-VLA}   & \multirow{2}{*}{T1} & F0 & 0/20 & 0,500 & 10/20 \\ \cline{3-6}
+        &    & F1 & 0/20 & 0,600 & 12/20 \\ \cline{2-6}
+        & \multirow{2}{*}{T3} & F0 & 0/20 & 0,200 & 1/20 \\ \cline{3-6}
+        &    & F1 & 0/20 & 0,383 & 4/20 \\ \cline{2-6}
+        & \multirow{2}{*}{\textbf{Tổng}} & \textbf{F0} & \textbf{0/40} & \textbf{0,350} & \textbf{11/40} \\ \cline{3-6}
+        &               & \textbf{F1} & \textbf{0/40} & \textbf{0,492} & \textbf{16/40} \\ \hline
 \end{tabular}
 \end{table}
 
@@ -361,4 +361,4 @@ Bảng~\ref{tab:e6-retention-combined} cho thấy trên SmolVLA, điều kiện 
 
 \textbf{RQ3: Duy trì kỹ năng cơ sở và khả năng thích ứng kiến trúc.} Khóa luận đã kiểm chứng thành công khả năng chuyển giao của khung phương pháp bộ nhớ sự kiện trên hai kiến trúc VLA có nguyên lý vận hành hoàn toàn khác biệt. Cùng một quy trình tạo dữ liệu, chiếu ngôn ngữ và huấn luyện tinh chỉnh đã được triển khai đồng bộ trên cả SmolVLA và X-VLA. Về khả năng duy trì kỹ năng cơ sở trên LIBERO-10, mức độ ảnh hưởng của quá trình tinh chỉnh có sự phân hóa sâu sắc giữa hai cấu hình mô hình: SmolVLA F1-off sụt giảm 28 điểm phần trăm từ 74\% xuống 46\%, trong khi X-VLA thể hiện khả năng bảo toàn tri thức vượt trội khi duy trì mức 92\% so với 94\% của checkpoint gốc, với mức chênh lệch nhỏ chưa mang ý nghĩa thống kê trên cỡ mẫu 50 cặp ghép. Điều kiện F0 của SmolVLA đạt 64\%, không khác biệt rõ với B0 nhưng cao hơn F1-off 18 điểm phần trăm, nên trên giao thức cục bộ một seed này, phần lớn mức suy giảm của SmolVLA gắn với việc huấn luyện trên lời nhắc bộ nhớ hơn là với bản thân việc tinh chỉnh.
 
-Các kết quả thực nghiệm trong chương này củng cố vững chắc Đóng góp 2 về tính vận hành của kiến trúc bộ nhớ sự kiện có bằng chứng và Đóng góp 3 về quy trình đánh giá đa tầng từ mô phỏng cục bộ đến điều khiển vòng kín thực tế. Chương 5 sẽ tổng kết toàn bộ khóa luận, nêu rõ các giới hạn còn tồn tại và đề xuất các định hướng nghiên cứu tiếp theo.
+Các kết quả thực nghiệm củng cố vững chắc Đóng góp 2 về kiến trúc bộ nhớ sự kiện có bằng chứng và Đóng góp 3 về quy trình đánh giá đa tầng từ mô phỏng cục bộ đến điều khiển vòng kín. Chương 5 sẽ tổng kết toàn bộ khóa luận, nêu rõ các giới hạn còn tồn tại và đề xuất các định hướng nghiên cứu tiếp theo.

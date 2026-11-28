@@ -36,16 +36,7 @@ Nhằm khắc phục hiện tượng mất dấu lịch sử và sai lệch thô
 f = (k, v, \sigma, \tau, \nu, I, \mathcal P),
 \label{eq:record-tuple}
 \end{equation}
-trong đó các trường thành phần được định nghĩa như sau:
-\begin{itemize}
-\item $k$: khóa vị từ xác định tên quan hệ và vai trò của các thực thể tham gia.
-\item $v$: giá trị chân lý, nhãn danh tính hoặc biến đếm tích lũy.
-\item $\sigma$: trạng thái nhận thức, nhận giá trị trong tập \{\textit{candidate}, \textit{confirmed}, \textit{unknown}, \textit{conflicted}, \textit{aborted}\}.
-\item $\tau$: thời điểm biến cố vật lý bắt đầu diễn ra trong môi trường.
-\item $\nu$: thời điểm xác nhận nhận thức ($\nu \ge \tau$) khi hệ thống tích lũy đủ chuỗi quan sát phù hợp.
-\item $I$: khoảng thời gian hiệu lực $[t_{\mathrm{start}}, t_{\mathrm{end}}]$ của bản ghi.
-\item $\mathcal P$: chỉ mục tham chiếu nguồn gốc và bằng chứng kiểm chứng.
-\end{itemize}
+trong đó: $k$ là khóa vị từ xác định tên quan hệ và vai trò của các thực thể tham gia; $v$ là giá trị chân lý, nhãn danh tính hoặc biến đếm tích lũy; $\sigma$ là trạng thái nhận thức, nhận giá trị trong tập $\{\textit{candidate}, \textit{confirmed}, \textit{unknown}, \textit{conflicted}, \textit{aborted}\}$; $\tau$ là thời điểm biến cố vật lý bắt đầu diễn ra trong môi trường; $\nu$ là thời điểm xác nhận nhận thức ($\nu \ge \tau$) khi hệ thống tích lũy đủ chuỗi quan sát phù hợp; $I$ là khoảng thời gian hiệu lực $[t_{\mathrm{start}}, t_{\mathrm{end}}]$ của bản ghi; và $\mathcal P$ là chỉ mục tham chiếu nguồn gốc cùng bằng chứng kiểm chứng.
 
 Để minh họa, xét một bản ghi ghi nhận biến cố đưa đồ vật A vào hộp X:
 
