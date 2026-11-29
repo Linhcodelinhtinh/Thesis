@@ -36,7 +36,7 @@ Nhằm khắc phục hiện tượng mất dấu lịch sử và sai lệch thô
 f = (k, v, \sigma, \tau, \nu, I, \mathcal P),
 \label{eq:record-tuple}
 \end{equation}
-trong đó: $k$ là khóa vị từ xác định tên quan hệ và vai trò của các thực thể tham gia; $v$ là giá trị chân lý, nhãn danh tính hoặc biến đếm tích lũy; $\sigma$ là trạng thái nhận thức, nhận giá trị trong tập $\{\textit{candidate}, \textit{confirmed}, \textit{unknown}, \textit{conflicted}, \textit{aborted}\}$; $\tau$ là thời điểm biến cố vật lý bắt đầu diễn ra trong môi trường; $\nu$ là thời điểm xác nhận nhận thức ($\nu \ge \tau$) khi hệ thống tích lũy đủ chuỗi quan sát phù hợp; $I$ là khoảng thời gian hiệu lực $[t_{\mathrm{start}}, t_{\mathrm{end}}]$ của bản ghi; và $\mathcal P$ là chỉ mục tham chiếu nguồn gốc cùng bằng chứng kiểm chứng.
+trong đó: $k$ là khóa vị từ xác định tên quan hệ và vai trò của các thực thể tham gia; $v$ là giá trị chân lý, nhãn danh tính; $\sigma$ là trạng thái nhận thức, nhận giá trị trong tập $\{\textit{candidate}, \textit{confirmed}, \textit{unknown}, \textit{conflicted}, \textit{aborted}\}$; $\tau$ là thời điểm biến cố vật lý bắt đầu diễn ra trong môi trường; $\nu$ là thời điểm xác nhận nhận thức ($\nu \ge \tau$) khi hệ thống tích lũy đủ chuỗi quan sát phù hợp; $I$ là khoảng thời gian hiệu lực $[t_{\mathrm{start}}, t_{\mathrm{end}}]$ của bản ghi; và $\mathcal P$ là chỉ mục tham chiếu nguồn gốc cùng bằng chứng kiểm chứng.
 
 Để minh họa, xét một bản ghi ghi nhận biến cố đưa đồ vật A vào hộp X:
 
@@ -127,7 +127,7 @@ trong đó $D_t$ đo độ lệch mặt bằng đã chuẩn hóa, $L_t$ đo đ�
 \label{eq:event-rule-instantiation}
 \end{equation}
 
-Hệ thống yêu cầu vật thể rời mốc khi $L_t \ge 0{,}40$, quay về mốc khi $D_t \le 0{,}30$ và $L_t \le 0{,}15$, tay kẹp mở với độ mở $\ge 0{,}055$~m, và duy trì ổn định qua cửa sổ $p = 3$ bước (bảng tổng hợp đầy đủ các ngưỡng tham số được trình bày tại Phụ lục~\ref{sec:app-threshold-table}). Khi điều kiện~\eqref{eq:event-rule-instantiation} thỏa mãn, bộ ghi ghi nhận một sự kiện hoàn thành chu kỳ mới vào $\mathcal E_t$, cập nhật bộ đếm tiến độ $\hat z_t \leftarrow \hat z_{t-1} + 1$, chuyển trạng thái FSM về $\text{idle}$, và giải phóng biến theo vết để sẵn sàng cho chu kỳ tiếp theo nếu tác vụ yêu cầu.
+Hệ thống yêu cầu vật thể rời mốc khi $L_t \ge 0{,}40$, quay về mốc khi $D_t \le 0{,}30$ và $L_t \le 0{,}15$, tay kẹp mở với độ mở $\ge 0{,}055$~m, và duy trì ổn định qua cửa sổ $p = 3$ bước (bảng tổng hợp đầy đủ các ngưỡng tham số được trình bày tại Phụ lục~\ref{sec:app-threshold-table}). Khi điều kiện~\eqref{eq:event-rule-instantiation} thỏa mãn, bộ ghi ghi nhận một sự kiện hoàn thành chu kỳ mới vào $\mathcal E_t$, cập nhật bộ theo dõi tiến độ $\hat z_t \leftarrow \hat z_{t-1} + 1$, chuyển trạng thái FSM về $\text{idle}$, và giải phóng biến theo vết để sẵn sàng cho chu kỳ tiếp theo nếu tác vụ yêu cầu.
 
 \section{Quy trình huấn luyện thích ứng}
 \label{sec:adaptation}
@@ -144,7 +144,7 @@ Thứ hai, nhằm hạn chế hiện tượng quên kỹ năng gốc, tập dữ
 \end{equation}
 trong đó $\theta$ biểu thị các trọng số được đóng băng của mô hình nền, $\phi$ là tập tham số thích ứng được tối ưu, và $\mathcal L_{\mathrm{flow}}$ là hàm mất mát hồi quy trường vận tốc dòng chảy.
 
-Thứ ba, tập tham số thích ứng $\phi$ được tối ưu hóa thông qua kỹ thuật LoRA với hạng $r = 16$ và hệ số tỉ lệ $\alpha = 32$ áp dụng trên các phép chiếu truy vấn $W_q$ và giá trị $W_v$ trong action expert (minh họa tại Hình~\ref{fig:smolvla-lora}). Cấu hình chi tiết về tham số và môi trường huấn luyện của SmolVLA và X-VLA được trình bày tại Mục~\ref{sec:xvla-setup}.
+Thứ ba, tập tham số thích ứng $\phi$ được tối ưu hóa thông qua kỹ thuật LoRA với hạng $r = 16$ và hệ số tỉ lệ $\alpha = 16$ áp dụng trên các phép chiếu truy vấn $W_q$ và giá trị $W_v$ trong action expert (minh họa tại Hình~\ref{fig:smolvla-lora}). Cấu hình chi tiết về tham số và môi trường huấn luyện của SmolVLA và X-VLA được trình bày tại Mục~\ref{sec:xvla-setup}.
 
 \begin{figure}[htbp]
 \centering
@@ -212,7 +212,7 @@ Gọi $z_t$ là tiến độ thực tế, $N$ là số chu kỳ mục tiêu củ
 \tau_h = \min\{q \in \mathcal Q:\ \hat z_q \ge N\ \land\ g_q \ge \theta_g\ \land\ \psi_q\},\qquad a_t = a^{\mathrm{hold}}(x_{\tau_h})\quad \forall t \ge \tau_h,
 \label{eq:halt-rule}
 \end{equation}
-trong đó $\hat z_q$ là bộ đếm tiến độ do bộ nhớ cung cấp, $g_q \ge \theta_g$ là tín hiệu cảm nhận bản thể xác nhận tay kẹp đã nhả vật với ngưỡng độ mở $\theta_g = 0{,}055$~m, và $\psi_q$ là điều kiện xác thực bổ sung từ bộ nhớ mang giá trị đúng theo mặc định. Khi điều kiện thỏa mãn, hệ thống ngắt toàn bộ các truy vấn tiếp theo tới chính sách VLA và duy trì tư thế đầu gắp hiện tại ở trạng thái kẹp mở. Vì mọi thành phần trong Phương trình~\eqref{eq:halt-rule} đều phụ thuộc vào tiền tố lịch sử $h_q$, Mệnh đề~1 bảo đảm $\tau_h$ là một thời điểm dừng hợp lệ theo dòng thông tin quan sát.
+trong đó $\hat z_q$ là bộ theo dõi tiến độ do bộ nhớ cung cấp, $g_q \ge \theta_g$ là tín hiệu cảm nhận bản thể xác nhận tay kẹp đã nhả vật với ngưỡng độ mở $\theta_g = 0{,}055$~m, và $\psi_q$ là điều kiện xác thực bổ sung từ bộ nhớ mang giá trị đúng theo mặc định. Khi điều kiện thỏa mãn, hệ thống ngắt toàn bộ các truy vấn tiếp theo tới chính sách VLA và duy trì tư thế đầu gắp hiện tại ở trạng thái kẹp mở. Vì mọi thành phần trong Phương trình~\eqref{eq:halt-rule} đều phụ thuộc vào tiền tố lịch sử $h_q$, Mệnh đề~1 bảo đảm $\tau_h$ là một thời điểm dừng hợp lệ theo dòng thông tin quan sát.
 
 Nhằm tăng độ bao phủ khi một kênh cảm giác đơn lẻ bị gián đoạn, bộ đếm $\hat z_t$ hợp nhất thông tin từ hai nguồn độc lập: bộ ghi nhận quan hệ thực thể thị giác theo Phương trình~\eqref{eq:event-rule-instantiation} và tín hiệu động học tiếp xúc từ proprioception. Mỗi chu kỳ đóng mở tay kẹp chỉ được tích lũy tối đa một đơn vị tiến độ để tránh đếm trùng trong cùng một pha kẹp. Các tín hiệu động học này chỉ phục vụ riêng cho quyết định dừng ngoại vi, không đưa vào chuỗi ký tự $C_q$, giúp bảo toàn nguyên vẹn ngân sách token $B$ và phân phối ngôn ngữ đầu vào của mô hình nền.
 

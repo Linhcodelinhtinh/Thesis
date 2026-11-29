@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.12)  28 NOV 2026 10:02
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.12)  28 NOV 2026 16:04
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1355,22 +1355,22 @@ File: figures/e6-dat-sach.png Graphic file (type bmp)
  [39]
 File: figures/duy-tri-e6.pdf Graphic file (type pdf)
 <use figures/duy-tri-e6.pdf>
- [40])
-(content/chapter5.tex [41]
+ [40] [41])
+(content/chapter5.tex [42]
 chapter 5.
-[42
+[43
 
-]) [43] (main.bbl
+]) [44] (main.bbl
 chapter without number
-[44
+[45
 
 
 
-] [45] [46] [47] [48]) (appendices/proofs.tex [49]
+] [46] [47] [48] [49]) (appendices/proofs.tex [50]
 chapter A.
-[50
+[51
 
-] [51] [52] [53] [54]) [55] [56] (main.aux)
+] [52] [53] [54] [55]) [56] [57] (main.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
@@ -1389,4 +1389,4 @@ Here is how much of TeX's memory you used:
  1348 hyphenation exceptions out of 8191
  108i,20n,113p,11229b,610s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (67 pages).
+Output written on main.pdf (68 pages).

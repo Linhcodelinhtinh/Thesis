@@ -115,7 +115,7 @@ def overview():
 
         # 2. Bộ ghi sự kiện có bằng chứng (máy trạng thái hữu hạn)
         arrow(ax, (5.0, 4.02), (5.0, 3.57))
-        label(ax, 5.12, 3.80, "dữ kiện kèm bằng chứng", 12.5, ha="left")
+        label(ax, 5.12, 3.80, "Quan sát đầu vào ", 12.5, ha="left")
         box(ax, 2.95, 2.05, 4.10, 1.50, "", GREEN)
         label(ax, 5.0, 3.26, "Bộ ghi sự kiện có bằng chứng", 17.5)
         node(ax, 3.22, 2.33, 1.12, .48, "Tay rỗng")
@@ -130,7 +130,7 @@ def overview():
         label(ax, 1.26, 3.03, "Tóm tắt ngôn ngữ", 16.5)
         label(ax, 1.26, 2.58, "“đã xong 2/3 chu kỳ”", 13, style="italic")
         arrow(ax, (2.95, 2.80), (2.37, 2.80))
-        label(ax, 2.66, 3.00, "chiếu", 12)
+        label(ax, 2.66, 3.00, "Chiếu", 12)
 
         # 3b. Nhánh phải: bộ điều phối
         box(ax, 7.63, 2.20, 1.82, 1.20, "", ROSE)

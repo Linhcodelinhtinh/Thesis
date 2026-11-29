@@ -179,8 +179,12 @@ def memory_prompt(query_path):
 
 
 def retention_chart(summary, smolvla_f0_summary=None):
-    """Per-task LIBERO-10 successes for B0, F0 and F1-off on both backbones."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 3.4), sharey=True)
+    """Per-task LIBERO-10 successes for B0, F0 and F1-off on both backbones.
+
+    Drawn at the printed size (text width 16 cm = 6.3 in) so fonts are not shrunk.
+    Grayscale-safe: B0 is a dark solid fill; F0 and F1-off are light fills told apart
+    by dots and stripes. Every bar carries its count, so zero bars stay visible.
+    """
     task_ids = [row["task_id"] for row in summary["per_task"]]
     smolvla_b0 = [row["b0_successes"] for row in summary["per_task"]]
     smolvla_f1 = [row["f1_off_successes"] for row in summary["per_task"]]
@@ -198,35 +202,40 @@ def retention_chart(summary, smolvla_f0_summary=None):
     xvla_f1 = xvla_counts("f1", [4, 5, 4, 5, 5, 3, 5, 5, 5, 5])
 
     def title(name, b0, f0, f1):
-        return f"{name} (B0 {sum(b0)}/50, F0 {sum(f0)}/50, F1-off {sum(f1)}/50)"
+        return f"{name}: B0 {sum(b0)}/50, F0 {sum(f0)}/50, F1-off {sum(f1)}/50"
 
-    width = 0.26
-    styles = (("B0 (gốc)", "#4b6681", None),
-              ("F0 (tinh chỉnh không bộ nhớ)", "#c9a227", "..."),
-              ("F1-off (tinh chỉnh có bộ nhớ, tắt khi suy luận)", TEAL, "///"))
-    for ax, arms, name in (
-        (ax1, (smolvla_b0, smolvla_f0, smolvla_f1), "(a) SmolVLA"),
-        (ax2, (xvla_b0, xvla_f0, xvla_f1), "(b) X-VLA"),
-    ):
-        for offset, data, (label_text, color, hatch) in zip((-width, 0, width), arms, styles):
-            ax.bar([t + offset for t in task_ids], data, width=width * 0.95, color=color,
-                   edgecolor=INK, linewidth=0.55, hatch=hatch, label=label_text)
-        ax.set(xticks=task_ids, yticks=range(6), ylim=(0, 5.5), xlabel="ID tác vụ LIBERO-10")
-        ax.set_title(title(name, *arms), fontsize=12, pad=8)
-        ax.spines[["top", "right"]].set_visible(False)
-        ax.set_axisbelow(True)
-        ax.grid(axis="y", color="#dbe1e5", lw=0.6)
-        ax.tick_params(labelsize=11)
-        ax.xaxis.label.set_size(12)
-
-    ax1.set_ylabel("Lượt thành công / 5", fontsize=12)
-    ax1.yaxis.label.set_size(12)
-
-    handles, labels = ax1.get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 1.04),
-               ncol=3, frameon=False, fontsize=11)
-    fig.tight_layout(pad=0.8, rect=[0, 0, 1, 0.92])
-    save(fig, "duy-tri-e6.pdf")
+    width = 0.27
+    styles = (("B0 (gốc)", "#26333f", None),
+              ("F0 (tinh chỉnh không bộ nhớ)", "#f3e3a6", "...."),
+              ("F1-off (tinh chỉnh có bộ nhớ, tắt khi suy luận)", "#bfe3dc", "////"))
+    with plt.rc_context({"font.family": ["Constantia", "TeX Gyre Termes", "Liberation Serif"],
+                         "hatch.linewidth": 0.6, "hatch.color": INK}):
+        fig, axes = plt.subplots(2, 1, figsize=(6.3, 4.6), sharex=True)
+        for ax, arms, name in (
+            (axes[0], (smolvla_b0, smolvla_f0, smolvla_f1), "(a) SmolVLA"),
+            (axes[1], (xvla_b0, xvla_f0, xvla_f1), "(b) X-VLA"),
+        ):
+            for offset, data, (label_text, color, hatch) in zip((-width, 0, width), arms, styles):
+                xs = [t + offset for t in task_ids]
+                ax.bar(xs, data, width=width * 0.92, color=color, edgecolor=INK,
+                       linewidth=0.6, hatch=hatch, label=label_text)
+                for x, value in zip(xs, data):
+                    ax.text(x, value + 0.08, str(value), ha="center", va="bottom", fontsize=7)
+            ax.set(yticks=range(6), ylim=(0, 5.9))
+            ax.set_ylabel("Lượt thành công / 5", fontsize=9.5)
+            ax.set_title(title(name, *arms), fontsize=10, loc="left", pad=4)
+            ax.spines[["top", "right"]].set_visible(False)
+            ax.set_axisbelow(True)
+            ax.grid(axis="y", color="#dbe1e5", lw=0.6)
+            ax.tick_params(labelsize=9)
+        axes[1].set_xticks(task_ids)
+        axes[1].set_xlabel("ID tác vụ LIBERO-10", fontsize=9.5)
+        handles, labels = axes[0].get_legend_handles_labels()
+        fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 1.0),
+                   ncol=3, frameon=False, fontsize=8, columnspacing=1.0, handlelength=1.6,
+                   handletextpad=0.4)
+        fig.tight_layout(pad=0.4, rect=[0, 0, 1, 0.94])
+        save(fig, "duy-tri-e6.pdf")
 
 
 def reference(path):
