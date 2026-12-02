@@ -127,8 +127,8 @@ def merge_references(paths):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--adapter-dir", type=Path, required=True)
-    p.add_argument("--arm", choices=("F0", "F1"), default="F1")
+    p.add_argument("--adapter-dir", type=Path)
+    p.add_argument("--arm", choices=("B0", "F0", "F1"), default="F1")
     p.add_argument("--memory", choices=("on", "off"), default="on")
     p.add_argument("--checkpoint", type=Path, default=ROOT / "resources/checkpoints/x_vla_libero")
     p.add_argument("--shards-manifest", type=Path, default=ROOT / "experiments/training/relations-author-split-v2/shards/manifest.json")
@@ -167,6 +167,11 @@ def main(argv=None):
     a = p.parse_args(argv)
     if not 1 <= a.port <= 65535 or a.timeout < 1 or not 0 <= a.policy_seed < 2**32:
         p.error("Invalid port, timeout or policy seed")
+    if a.arm == "B0":
+        if a.adapter_dir is not None or a.memory != "off":
+            p.error("B0 requires --memory off and no --adapter-dir")
+    elif a.adapter_dir is None:
+        p.error("F0 and F1 require --adapter-dir")
     if a.memory == "on" and not a.detector_python:
         p.error("--memory on requires isolated --detector-python")
     if a.halt != "off" and a.memory != "on":
@@ -196,15 +201,17 @@ def main(argv=None):
         spec = yaml.safe_load((ROOT / "resources/manifests/models/x_vla_libero.yaml").read_text())
         verify_checkout(ROOT / "external/X-VLA", spec["code_revision"])
         verify_files(a.checkpoint, spec["sha256"])
-        export = verify_adapter(a.adapter_dir, spec)
-        verify_files(a.adapter_dir, export["files"])
-        if export["arm"] != a.arm or export["steps"] != 5000:
-            raise ValueError("Wrong adapter arm or training step")
+        export = None
         shards = json.loads(a.shards_manifest.read_text(encoding="utf-8"))
-        if (sha256_file(a.shards_manifest) != json.loads((a.adapter_dir / "build_receipt.json").read_text())["source_manifest_sha256"]
-                or shards["split_lock_sha256"] != export["split_lock_sha256"]
-                or shards["memory_source"] != export["memory_source"]):
-            raise ValueError("Training shards provenance differs from XVLA export")
+        if a.arm != "B0":
+            export = verify_adapter(a.adapter_dir, spec)
+            verify_files(a.adapter_dir, export["files"])
+            if export["arm"] != a.arm or export["steps"] != 5000:
+                raise ValueError("Wrong adapter arm or training step")
+            if (sha256_file(a.shards_manifest) != json.loads((a.adapter_dir / "build_receipt.json").read_text())["source_manifest_sha256"]
+                    or shards["split_lock_sha256"] != export["split_lock_sha256"]
+                    or shards["memory_source"] != export["memory_source"]):
+                raise ValueError("Training shards provenance differs from XVLA export")
         protocol, lock, roster = evaluation_roster(a.split_lock, a.split, a.tasks, a.states)
         if decision_protocol:
             if (protocol["protocol_id"] != decision_protocol["parent_protocol_id"]
@@ -214,7 +221,7 @@ def main(argv=None):
                 raise ValueError("Decision protocol differs from its locked parent")
             manifest.update(decision_protocol=decision_protocol,
                             decision_protocol_sha256=source_digest(DEFAULT_DECISION_PROTOCOL))
-        if lock["lock_sha256"] != export["split_lock_sha256"]:
+        if lock["lock_sha256"] != shards["split_lock_sha256"]:
             raise ValueError("Evaluation split differs from training lock")
         contract = shards["memory_provenance"][0]
         for item in shards["memory_provenance"]:
@@ -275,7 +282,7 @@ def main(argv=None):
             code["source_sha256"][runner_name] = sha256_file(runner_target)
             manifest["memory_source_receipt"] = json.loads((a.writer_source_root / "memory_source_receipt.json").read_text())
         reference = merge_references(a.smolvla_reference)
-        reference_condition = a.arm
+        reference_condition = "F0" if a.arm == "B0" else a.arm
         audit = comparison(reference, protocol, roster, a.policy_seed, code["source_sha256"], environments, contract,
                            reference_condition)
         if a.arm == "F0" and a.memory == "on":
@@ -350,7 +357,7 @@ def main(argv=None):
                         if episode_port > 65535:
                             raise ValueError("Episode-specific inference port exceeds 65535")
                         episode_index += 1
-                        runner_condition = "F1" if a.memory == "on" else "F0" if a.arm == "F0" else "F1-off"
+                        runner_condition = "F1" if a.memory == "on" else "F1-off" if a.arm == "F1" else a.arm
                         halt_suffix = "" if a.halt == "off" else (f"-halt-{a.halt}" + ("" if a.halt_source == "writer" else f"-{a.halt_source}"))
                         report_condition = f"{a.arm}-mem-{a.memory}{halt_suffix}"
                         ep_id = f"{task}_{a.arm}_mem-{a.memory}{halt_suffix}_{a.split}_state{row['state_idx']}"
@@ -374,7 +381,8 @@ def main(argv=None):
                                 if a.halt_source == "oracle" else None)
                         try:
                             with start_server(a.inference_python.absolute(), ROOT / "external/X-VLA", a.checkpoint.absolute(),
-                                    server_dir, episode_port, a.timeout, adapter=a.adapter_dir.absolute(), seed=a.policy_seed):
+                                    server_dir, episode_port, a.timeout, adapter=a.adapter_dir.absolute() if a.adapter_dir else None,
+                                    seed=a.policy_seed):
                                 if a.runtime_check:
                                     check_runtime_episode(env, policy, renderer,
                                         factory if a.memory == "on" else None, recorder, row, runner_condition)

@@ -5,44 +5,44 @@ Reallocating 'name_of_file' (item size: 1) to 6 items.
 The style file: unsrt.bst
 Reallocating 'name_of_file' (item size: 1) to 11 items.
 Database file #1: references.bib
-You've used 30 entries,
+You've used 36 entries,
             1791 wiz_defined-function locations,
-            627 strings with 16222 characters,
-and the built_in function-call counts, 11593 in all, are:
-= -- 707
-> -- 1179
-< -- 16
-+ -- 404
-- -- 374
-* -- 1005
-:= -- 1987
-add.period$ -- 120
-call.type$ -- 30
-change.case$ -- 30
+            661 strings with 14615 characters,
+and the built_in function-call counts, 11276 in all, are:
+= -- 857
+> -- 807
+< -- 18
++ -- 282
+- -- 246
+* -- 789
+:= -- 1773
+add.period$ -- 142
+call.type$ -- 36
+change.case$ -- 36
 chr.to.int$ -- 0
-cite$ -- 30
-duplicate$ -- 388
-empty$ -- 827
-format.name$ -- 374
-if$ -- 2433
+cite$ -- 36
+duplicate$ -- 458
+empty$ -- 987
+format.name$ -- 246
+if$ -- 2518
 int.to.chr$ -- 0
-int.to.str$ -- 30
-missing$ -- 21
-newline$ -- 183
-num.names$ -- 30
-pop$ -- 146
+int.to.str$ -- 36
+missing$ -- 24
+newline$ -- 217
+num.names$ -- 36
+pop$ -- 176
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 217
+skip$ -- 266
 stack$ -- 0
-substring$ -- 414
-swap$ -- 155
-text.length$ -- 16
+substring$ -- 519
+swap$ -- 185
+text.length$ -- 18
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 63
-width$ -- 32
-write$ -- 381
+while$ -- 77
+width$ -- 38
+write$ -- 452

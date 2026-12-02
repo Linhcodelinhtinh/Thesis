@@ -99,7 +99,7 @@ def node(ax, x, y, w, h, text):
 def overview():
     with plt.rc_context({"font.family": FONT, "pdf.fonttype": 42,
                          "mathtext.fontset": "custom", "mathtext.rm": FONT,
-                         "mathtext.it": f"{FONT}:style=italic", "mathtext.fallback": None}):
+                         "mathtext.it": f"{FONT}:style=italic", "mathtext.fallback": "stix"}):
         fig, ax = canvas(6.75)
 
         # 1. Khung đầu vào: ảnh RGB thật từ rollout LIBERO, trạng thái robot, chỉ dẫn
@@ -113,33 +113,34 @@ def overview():
         ax.imshow(robot, extent=(6.675 - 0.632, 6.675 + 0.632, 4.52, 6.02), zorder=2, aspect="auto")
         label(ax, 6.675, 4.30, "Trạng thái robot", 13.5, weight="bold")
 
-        # 2. Bộ ghi sự kiện có bằng chứng (máy trạng thái hữu hạn)
+        # 2. Bộ nhớ sự kiện có bằng chứng (máy trạng thái hữu hạn)
         arrow(ax, (5.0, 4.02), (5.0, 3.57))
         label(ax, 5.12, 3.80, "Quan sát đầu vào ", 12.5, ha="left")
         box(ax, 2.95, 2.05, 4.10, 1.50, "", GREEN)
-        label(ax, 5.0, 3.26, "Bộ ghi sự kiện có bằng chứng", 17.5)
+        label(ax, 5.0, 3.26, "Bộ nhớ sự kiện có bằng chứng", 17.5)
         node(ax, 3.22, 2.33, 1.12, .48, "Tay rỗng")
         node(ax, 5.66, 2.33, 1.12, .48, "Đang giữ vật")
         arrow(ax, (4.36, 2.70), (5.64, 2.70), TEAL)
         label(ax, 5.0, 2.86, "gắp", 12, TEAL)
         arrow(ax, (5.64, 2.44), (4.36, 2.44), TEAL)
-        label(ax, 5.0, 2.25, r"đặt: $k \leftarrow k+1$", 12, TEAL)
+        label(ax, 5.0, 2.25, r"đặt: $\hat{z}_t \leftarrow \hat{z}_{t-1}+1$", 11, TEAL)
 
-        # 3a. Nhánh trái: tóm tắt ngôn ngữ cho VLA
+        # 3a. Nhánh trái: bộ đọc văn bản cho VLA
         box(ax, .15, 2.20, 2.22, 1.20, "", GREEN)
-        label(ax, 1.26, 3.03, "Tóm tắt ngôn ngữ", 16.5)
+        label(ax, 1.26, 3.03, "Bộ đọc văn bản", 16.5)
         label(ax, 1.26, 2.58, "“đã xong 2/3 chu kỳ”", 13, style="italic")
         arrow(ax, (2.95, 2.80), (2.37, 2.80))
-        label(ax, 2.66, 3.00, "Chiếu", 12)
+        label(ax, 2.66, 3.00, "Chiếu", 11.5)
+        label(ax, 2.66, 2.60, r"$R_B$", 11.5)
 
-        # 3b. Nhánh phải: bộ điều phối
+        # 3b. Nhánh phải: bộ điều phối đọc tiến độ
         box(ax, 7.63, 2.20, 1.82, 1.20, "", ROSE)
         label(ax, 8.54, 3.17, "Bộ điều phối", 16.5)
-        label(ax, 8.54, 2.80, r"dừng khi $k \geq K$", 12)
+        label(ax, 8.54, 2.80, r"dừng khi $\hat{z}_q \geq N$", 11.5)
         label(ax, 8.54, 2.59, "ngắt đoạn lệnh", 12)
         label(ax, 8.54, 2.38, "truy vấn lại", 12)
         arrow(ax, (7.05, 2.80), (7.63, 2.80))
-        label(ax, 7.34, 3.00, r"$k$", 12)
+        label(ax, 7.34, 3.00, r"$\hat{z}_q$", 12)
 
         # 4. Chính sách VLA và robot
         box(ax, .15, .30, 4.25, 1.07, "", BLUE)

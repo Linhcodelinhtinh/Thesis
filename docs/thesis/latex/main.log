@@ -1,6 +1,5 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.12)  28 NOV 2026 16:04
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.12)  2 DEC 2026 16:02
 entering extended mode
- restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
 **./main.tex
@@ -1250,7 +1249,7 @@ chapter without number
 chapter without number
 (main.lof
 LaTeX Font Info:    Font shape `TU/LatinModernMono(0)/m/n' will be
-(Font)              scaled to size 13.49055pt on input line 12.
+(Font)              scaled to size 13.49055pt on input line 13.
 )
 \tf@lof=\write6
 \openout6 = `main.lof'.
@@ -1268,7 +1267,7 @@ chapter without number
 ]
 chapter without number
 
-Underfull \hbox (badness 1838) in paragraph at lines 79--79
+Underfull \hbox (badness 1838) in paragraph at lines 81--81
 []|\TU/TimesNewRoman(0)/m/n/13 Chế độ theo sự
  []
 
@@ -1287,106 +1286,107 @@ File: figures/nhap-nhang-t3-3.png Graphic file (type bmp)
 chapter 2.
 [6
 
-] [7] [8] [9] [10] [11] [12] [13]) (content/chapter3.tex [14]
+] [7] [8] [9]
+LaTeX Font Info:    Calculating math sizes for size <11.86258> on input line 59
+.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <11.86258> on input line 59.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8.30376> on input line 59.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5.93129> on input line 59.
+
+Overfull \hbox (6.67946pt too wide) in paragraph at lines 59--69
+ [][] 
+ []
+
+[10] [11] [12] [13]) (content/chapter3.tex [14]
 chapter 3.
 File: figures/vong-dieu-khien.pdf Graphic file (type pdf)
 <use figures/vong-dieu-khien.pdf>
 [15
 
-] [16]
+] [16] [17]
 File: figures/su-kien-che-khuat.pdf Graphic file (type pdf)
 <use figures/su-kien-che-khuat.pdf>
- [17] [18]
+ [18]
 File: figures/truc-bang-chung.pdf Graphic file (type pdf)
 <use figures/truc-bang-chung.pdf>
- [19] [20]
+ [19] [20] [21]
 File: figures/smolvla-lora.pdf Graphic file (type pdf)
 <use figures/smolvla-lora.pdf>
- [21]
+ [22]
 File: figures/truy-van-som.pdf Graphic file (type pdf)
 <use figures/truy-van-som.pdf>
- [22] [23] [24]) (content/chapter4.tex
-[25]
+ [23] [24] [25]) (content/chapter4.tex
+[26]
 chapter 4.
-LaTeX Font Info:    Calculating math sizes for size <11.86258> on input line 10
-.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <11.86258> on input line 10.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8.30376> on input line 10.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5.93129> on input line 10.
-[26
+[27
 
 ]
-File: figures/tai-lap-chai-replay.png Graphic file (type bmp)
-<figures/tai-lap-chai-replay.png>
-File: figures/tai-lap-chai-cong-bo.png Graphic file (type bmp)
-<figures/tai-lap-chai-cong-bo.png>
- [27]
 File: figures/loi-nhac-bo-nho.pdf Graphic file (type pdf)
 <use figures/loi-nhac-bo-nho.pdf>
  [28]
 LaTeX Font Info:    Font shape `TU/LatinModernMono(0)/m/n' will be
-(Font)              scaled to size 12.31021pt on input line 84.
+(Font)              scaled to size 12.31021pt on input line 67.
 
-Overfull \hbox (1.59996pt too wide) in paragraph at lines 81--94
+Overfull \hbox (1.59996pt too wide) in paragraph at lines 64--78
  [][] 
  []
 
-[29] [30]
+[29]
+File: figures/tai-lap-chai-replay.png Graphic file (type bmp)
+<figures/tai-lap-chai-replay.png>
+File: figures/tai-lap-chai-cong-bo.png Graphic file (type bmp)
+<figures/tai-lap-chai-cong-bo.png>
+ [30] [31]
 File: figures/smolvla-chunk-failure.png Graphic file (type bmp)
 <figures/smolvla-chunk-failure.png>
- [31]
-LaTeX Font Info:    Calculating math sizes for size <10.83347> on input line 15
-6.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.83347> on input line 156.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7.58339> on input line 156.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5.41673> on input line 156.
  [32]
+LaTeX Font Info:    Calculating math sizes for size <10.83347> on input line 16
+0.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.83347> on input line 160.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7.58339> on input line 160.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5.41673> on input line 160.
+ [33]
 File: figures/t1-truy-van-som.png Graphic file (type bmp)
 <figures/t1-truy-van-som.png>
- [33] [34] [35] [36] [37] [38]
+ [34] [35] [36] [37] [38] [39] [40] [41]
 File: figures/e6-dat-sach.png Graphic file (type bmp)
 <figures/e6-dat-sach.png>
- [39]
 File: figures/duy-tri-e6.pdf Graphic file (type pdf)
 <use figures/duy-tri-e6.pdf>
- [40] [41])
-(content/chapter5.tex [42]
+ [42] [43])
+(content/chapter5.tex [44]
 chapter 5.
-[43
-
-]) [44] (main.bbl
-chapter without number
 [45
 
+]) [46] (main.bbl
+chapter without number
+[47
 
 
-] [46] [47] [48] [49]) (appendices/proofs.tex [50]
+
+] [48] [49] [50] [51]) (appendices/proofs.tex [52]
 chapter A.
-[51
+[53
 
-] [52] [53] [54] [55]) [56] [57] (main.aux)
+] [54] [55] [56] [57]) [58] (main.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
  ) 
 Here is how much of TeX's memory you used:
- 31720 strings out of 402429
- 678760 string characters out of 5433152
- 1261131 words of memory out of 5000000
- 60462 multiletter control sequences out of 15000+600000
+ 31726 strings out of 402429
+ 678872 string characters out of 5433152
+ 1262623 words of memory out of 5000000
+ 60468 multiletter control sequences out of 15000+600000
  693164 words of font info for 147 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 108i,20n,113p,11229b,610s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 108i,20n,113p,11229b,634s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (68 pages).
+Output written on main.pdf (69 pages).

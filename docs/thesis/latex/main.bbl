@@ -16,8 +16,14 @@ Marcel Torne, Karl Pertsch, Homer Walke, Kyle Vedder, Suraj Nair, Brian Ichter,
   Finn, and Danny Driess.
 \newblock {MEM}: Multi-scale embodied memory for vision language action models.
 \newblock arXiv:2603.03596v2, 2026.
-\newblock Bản mới nhất được rà soát: v2.
-  \url{https://arxiv.org/abs/2603.03596v2}.
+\newblock \url{https://arxiv.org/abs/2603.03596v2}.
+
+\bibitem{sutton1999options}
+Richard~S. Sutton, Doina Precup, and Satinder Singh.
+\newblock Between {MDPs} and semi-{MDPs}: A framework for temporal abstraction
+  in reinforcement learning.
+\newblock {\em Artificial Intelligence}, 112(1--2):181--211, 1999.
+\newblock \url{https://doi.org/10.1016/S0004-3702(99)00052-1}.
 
 \bibitem{memoryvla2026}
 Hao Shi, Bin Xie, Yingfei Liu, Lin Sun, Fengrong Liu, Tiancai Wang, Erjin Zhou,
@@ -36,9 +42,7 @@ Nhat Chung, Taisei Hanyu, Toan Nguyen, Huy Le, Frederick Bumgarner, Duy Minh~Ho
   object-centric perspective.
 \newblock {\em Proceedings of the AAAI Conference on Artificial Intelligence},
   40(5):3407--3415, 2026.
-\newblock Phiên bản paper tách biệt với revision code sử dụng trong
-  thực nghiệm.
-  \url{https://ojs.aaai.org/index.php/AAAI/article/view/37337}.
+\newblock \url{https://ojs.aaai.org/index.php/AAAI/article/view/37337}.
 
 \bibitem{robomme2026}
 Yinpei Dai, Hongze Fu, Jayjun Lee, Yuejiang Liu, Haoran Zhang, Jianing Yang,
@@ -117,15 +121,7 @@ St{\'e}phane Ross and J.~Andrew Bagnell.
 \newblock \url{https://proceedings.mlr.press/v9/ross10a.html}.
 
 \bibitem{saycan2022}
-Brian Ichter, Anthony Brohan, Yevgen Chebotar, Chelsea Finn, Karol Hausman,
-  Alexander Herzog, Daniel Ho, Julian Ibarz, Alex Irpan, Eric Jang, Ryan
-  Julian, Dmitry Kalashnikov, Sergey Levine, Yao Lu, Carolina Parada, Kanishka
-  Rao, Pierre Sermanet, Alexander~T. Toshev, Vincent Vanhoucke, Fei Xia, Ted
-  Xiao, Peng Xu, Mengyuan Yan, Noah Brown, Michael Ahn, Omar Cortes, Nicolas
-  Sievers, Clayton Tan, Sichun Xu, Diego Reyes, Jarek Rettinghouse, Jornell
-  Quiambao, Peter Pastor, Linda Luu, Kuang-Huei Lee, Yuheng Kuang, Sally
-  Jesmonth, Nikhil~J. Joshi, Kyle Jeffrey, Rosario~Jauregui Ruano, Jasmine Hsu,
-  Keerthana Gopalakrishnan, Byron David, Andy Zeng, and Chuyuan~Kelly Fu.
+Brian Ichter, Anthony Brohan, Yevgen Chebotar, et~al.
 \newblock Do as {I} can, not as {I} say: Grounding language in robotic
   affordances.
 \newblock In {\em Proceedings of The 6th Conference on Robot Learning}, volume
@@ -133,10 +129,7 @@ Brian Ichter, Anthony Brohan, Yevgen Chebotar, Chelsea Finn, Karol Hausman,
 \newblock \url{https://proceedings.mlr.press/v205/ichter23a.html}.
 
 \bibitem{innermonologue2022}
-Wenlong Huang, Fei Xia, Ted Xiao, Harris Chan, Jacky Liang, Pete Florence, Andy
-  Zeng, Jonathan Tompson, Igor Mordatch, Yevgen Chebotar, Pierre Sermanet,
-  Tomas Jackson, Noah Brown, Linda Luu, Sergey Levine, Karol Hausman, and Brian
-  Ichter.
+Wenlong Huang, Fei Xia, Ted Xiao, et~al.
 \newblock Inner monologue: Embodied reasoning through planning with language
   models.
 \newblock In {\em Proceedings of The 6th Conference on Robot Learning}, volume
@@ -169,17 +162,7 @@ Caelan~Reed Garrett, Rohan Chitnis, Rachel Holladay, Beomjoon Kim, Tom Silver,
 \newblock \url{https://doi.org/10.1146/annurev-control-091420-084139}.
 
 \bibitem{rt12022}
-Anthony Brohan, Noah Brown, Justice Carbajal, Yevgen Chebotar, Joseph Dabis,
-  Chelsea Finn, Keerthana Gopalakrishnan, Karol Hausman, Alexander Herzog,
-  Jasmine Hsu, Julian Ibarz, Brian Ichter, Alex Irpan, Tomas Jackson, Sally
-  Jesmonth, Nikhil Joshi, Ryan Julian, Dmitry Kalashnikov, Yuheng Kuang, Isabel
-  Leal, Kuang-Huei Lee, Sergey Levine, Yao Lu, Utsav Malla, Deeksha Manjunath,
-  Igor Mordatch, Ofir Nachum, Carolina Parada, Jodilyn Peralta, Emily Perez,
-  Karl Pertsch, Jornell Quiambao, Kanishka Rao, Michael~S. Ryoo, Grecia
-  Salazar, Pannag~R. Sanketi, Kevin Sayed, Jaspiar Singh, Sumedh Sontakke,
-  Austin Stone, Clayton Tan, Huong Tran, Vincent Vanhoucke, Steve Vega, Quan~H.
-  Vuong, Fei Xia, Ted Xiao, Peng Xu, Sichun Xu, Tianhe Yu, and Brianna
-  Zitkovich.
+Anthony Brohan, Noah Brown, Justice Carbajal, et~al.
 \newblock {RT-1}: Robotics transformer for real-world control at scale.
 \newblock In {\em Proceedings of Robotics: Science and Systems XIX}, 2023.
 \newblock \url{https://doi.org/10.15607/RSS.2023.XIX.025}.
@@ -199,9 +182,7 @@ Jan-Gerrit Habekost, Parsa~Mastouri Kashani, Connor G\"ade, Matthias Kerzel,
 \newblock {SmoLSTM}: A compact vision-language-action model with recurrent
   memory that persists.
 \newblock arXiv:2609.22854v1, 2026.
-\newblock Bản arXiv; bài được ghi là submitted to ICRA 2027, chưa
-  phải bản xuất bản hội nghị.
-  \url{https://arxiv.org/abs/2609.22854v1}.
+\newblock \url{https://arxiv.org/abs/2609.22854v1}.
 
 \bibitem{pomdp1998}
 Leslie~Pack Kaelbling, Michael~L. Littman, and Anthony~R. Cassandra.
@@ -226,17 +207,7 @@ Rodrigo~Toro Icarte, Toryn Klassen, Richard Valenzano, and Sheila McIlraith.
 \newblock \url{https://proceedings.mlr.press/v80/icarte18a.html}.
 
 \bibitem{rt22023}
-Brianna Zitkovich, Tianhe Yu, Sichun Xu, Peng Xu, Ted Xiao, Fei Xia, Jialin Wu,
-  Paul Wohlhart, Stefan Welker, Ayzaan Wahid, Quan Vuong, Vincent Vanhoucke,
-  Huong Tran, Radu Soricut, Anikait Singh, Jaspiar Singh, Pierre Sermanet,
-  Pannag~R. Sanketi, Grecia Salazar, Michael~S. Ryoo, Krista Reymann, Kanishka
-  Rao, Karl Pertsch, Igor Mordatch, Henryk Michalewski, Yao Lu, Sergey Levine,
-  Lisa Lee, Tsang-Wei~Edward Lee, Isabel Leal, Yuheng Kuang, Dmitry
-  Kalashnikov, Ryan Julian, Nikhil~J. Joshi, Alex Irpan, Brian Ichter, Jasmine
-  Hsu, Alexander Herzog, Karol Hausman, Keerthana Gopalakrishnan, Chuyuan Fu,
-  Pete Florence, Chelsea Finn, Kumar~Avinava Dubey, Danny Driess, Tianli Ding,
-  Krzysztof~Marcin Choromanski, Xi~Chen, Yevgen Chebotar, Justice Carbajal,
-  Noah Brown, Anthony Brohan, Montserrat~Gonzalez Arenas, and Kehang Han.
+Brianna Zitkovich, Tianhe Yu, Sichun Xu, et~al.
 \newblock {RT-2}: Vision-language-action models transfer web knowledge to
   robotic control.
 \newblock In {\em Proceedings of The 7th Conference on Robot Learning}, volume
@@ -255,6 +226,20 @@ Moo~Jin Kim, Karl Pertsch, Siddharth Karamcheti, Ted Xiao, Ashwin Balakrishna,
   2025.
 \newblock \url{https://proceedings.mlr.press/v270/kim25c.html}.
 
+\bibitem{siglip2023}
+Xiaohua Zhai, Basil Mustafa, Alexander Kolesnikov, and Lucas Beyer.
+\newblock Sigmoid loss for language image pre-training.
+\newblock In {\em Proceedings of the IEEE/CVF International Conference on
+  Computer Vision (ICCV)}, 2023.
+\newblock \url{https://arxiv.org/abs/2303.15343}.
+
+\bibitem{smollm2_2025}
+Loubna~Ben Allal et~al.
+\newblock {SmolLM2}: When smol goes big -- data-centric training of a small
+  language model.
+\newblock arXiv:2502.02737, 2025.
+\newblock \url{https://arxiv.org/abs/2502.02737}.
+
 \bibitem{flowmatching2023}
 Yaron Lipman, Ricky T.~Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le.
 \newblock Flow matching for generative modeling.
@@ -270,13 +255,34 @@ Yaron Lipman, Ricky T.~Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le.
   11/11/2026.
   \url{https://huggingface.co/lerobot/smolvla_libero/tree/31d453f7edd78c839a8bbc39744a292686daf0de}.
 
+\bibitem{florence2_2024}
+Bin Xiao et~al.
+\newblock {Florence-2}: Advancing a unified representation for a variety of
+  vision tasks.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR)}, pages 4818--4829, 2024.
+
 \bibitem{balanceddiet2026}
 Octi Zhang, Mateo~Guaman Castro, Patrick Yin, Ignacio Dagnino, Abhishek Gupta,
   Rosario Scalise, and Byron Boots.
 \newblock A balanced data diet: Addressing the exploration bottleneck in
   mega-scale {RL} for robot control.
-\newblock In {\em Conference on Robot Learning (CoRL)}, 2026.
-\newblock \url{https://sgs-rl.github.io/}.
+\newblock arXiv:2610.12465, 2026.
+\newblock \url{https://arxiv.org/abs/2610.12465}.
+
+\bibitem{robosuite2020}
+Yuke Zhu, Josiah Wong, Ajay Mandlekar, Roberto Mart{\'i}n-Mart{\'i}n, Abhishek
+  Joshi, Kevin Lin, Abhiram Maddukuri, Soroush Nasiriany, and Yifeng Zhu.
+\newblock robosuite: A modular simulation framework and benchmark for robot
+  learning.
+\newblock arXiv:2009.12293, 2020.
+\newblock \url{https://arxiv.org/abs/2009.12293}.
+
+\bibitem{mujoco2012}
+Emanuel Todorov, Tom Erez, and Yuval Tassa.
+\newblock {MuJoCo}: A physics engine for model-based control.
+\newblock In {\em 2012 IEEE/RSJ International Conference on Intelligent Robots
+  and Systems (IROS)}, pages 5026--5033, 2012.
 
 \bibitem{libero2023}
 Bo~Liu, Yifeng Zhu, Chongkai Gao, Yihao Feng, Qiang Liu, Yuke Zhu, and Peter

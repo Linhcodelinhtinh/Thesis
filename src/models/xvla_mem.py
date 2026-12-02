@@ -21,6 +21,8 @@ class XVLAMemPolicy:
 
     def bind_instruction_only_runtime(self, condition, instruction, renderer):
         expected = "F0" if condition == "F0" else "F1"
+        if self.export is None:
+            return
         if self.export["arm"] != expected:
             raise ValueError("Wrong XVLA adapter arm")
 

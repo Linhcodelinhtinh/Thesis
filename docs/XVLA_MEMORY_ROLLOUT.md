@@ -3,6 +3,11 @@
 The entry point is `scripts/xvla_v2/evaluate_memory.py`. It accepts F0 or F1
 weights with `--memory on|off`. F0 with memory on is an inference intervention
 on instruction-only training; the manifest records that explicitly.
+For the frozen X-VLA-Libero baseline, use `--arm B0 --memory off` and omit
+`--adapter-dir`. The runner verifies the pinned checkpoint and uses the same
+locked split, simulator and execution schedule. Use `--runtime-check --states 0`
+for a smoke check on T1 and T3, then `--states all` without `--runtime-check`
+and a fresh output directory for the 40-episode unseen run.
 
 Online prompts come from the training shard pipeline: `rgb_relations_v1`,
 `relation_text_v1`, `relevant`, pinned SmolVLA tokenizer for the 48-token
