@@ -278,7 +278,7 @@ Bảng~\ref{tab:halt-combined} cho thấy việc kết hợp bộ ghi thị giá
 
 Phương pháp mô phỏng can thiệp dừng tái hiện trung thực kết quả cuối cùng trên 7 trong 8 lượt kiểm tra, dù quỹ đạo phát lại lệch nhau từ dưới một milimét đến khoảng hai centimet. Để kiểm chứng, cấu hình kết hợp hai nguồn được chạy lại vòng kín thật trên cùng 40 trạng thái. Kết quả đạt 9/40 thành công, và bước dừng trùng khớp với thí nghiệm mô phỏng ở cả 40 lượt: cả 9 lượt dừng kịp lúc đều thành công, cả hai lượt dừng sớm (T1 trạng thái 4 và 16) đều thất bại. Phân bổ theo tác vụ khác mô phỏng ở hai lượt: T1 trạng thái 4, vốn có độ lệch quỹ đạo 1,75~cm tại bước dừng, thành công trong mô phỏng nhưng thất bại khi chạy thật; T3 trạng thái 15 thất bại trong mô phỏng nhưng thành công khi chạy thật, là lượt T3 thành công duy nhất của X-VLA trên E2. Do đó kết quả T3 không phải luôn bằng 0 như mô phỏng cho thấy, nhưng vì chỉ có một lượt nên đây là bằng chứng về khả năng xảy ra chứ không phải một tỷ lệ. Tính ổn định của quy tắc dừng sẽ được kiểm chứng độc lập trên một tập trạng thái chưa biết như trình bày dưới đây.
 
-Để tách phần lợi ích do bản thân việc dừng mang lại, nghiên cứu thay thời điểm dừng bằng các thời điểm ngẫu nhiên: một ranh giới truy vấn ngẫu nhiên, một ranh giới ngẫu nhiên có tay kẹp đang mở, và các bước cố định 100, 150, 200, với ba lần rút cho mỗi kiểu ngẫu nhiên, tổng cộng 28 lượt mô phỏng can thiệp dừng. Các điều kiện này đạt 1--5/40 thành công, trung bình $3{,}7/40$, và không điều kiện nào đạt 9/40. Như vậy một phần thành công đến từ việc chỉ cần dừng trong khoảng 7--50 bước giữa lúc hoàn thành và lúc overshoot, còn bằng chứng bộ nhớ nâng tỷ lệ này từ khoảng 4/40 lên 9/40.
+Để tách phần lợi ích do bản thân việc dừng mang lại, nghiên cứu thay thời điểm dừng bằng các thời điểm ngẫu nhiên: một ranh giới truy vấn ngẫu nhiên, một ranh giới ngẫu nhiên có tay kẹp đang mở, và các bước cố định 100, 150, 200, với ba lần rút cho mỗi kiểu ngẫu nhiên, tổng cộng 28 lượt mô phỏng can thiệp dừng. Các điều kiện này đạt 1 - 5/40 thành công, trung bình $3{,}7/40$, và không điều kiện nào đạt 9/40. Như vậy một phần thành công đến từ việc chỉ cần dừng trong khoảng 7 - 50 bước giữa lúc hoàn thành và lúc overshoot, còn bằng chứng bộ nhớ nâng tỷ lệ này từ khoảng 4/40 lên 9/40.
 
 \label{sec:halt-seen12}
 
@@ -292,7 +292,7 @@ Khóa luận cũng thực hiện so sánh cơ chế can thiệp dừng trên c�
 \toprule
 \textbf{Điều kiện} & \textbf{Hoàn thành} & \textbf{Dừng kịp lúc} & \textbf{Dừng sớm} & \textbf{T1} & \textbf{T3} \\
 \midrule
-Không dừng & 8/12 & -- & -- & 0/6 & 0/6 \\
+Không dừng & 8/12 & - & - & 0/6 & 0/6 \\
 Có dừng & 8/12 & 6 & 0 & 5/6 & 1/6 \\
 \bottomrule
 \end{tabular}
@@ -300,7 +300,7 @@ Có dừng & 8/12 & 6 & 0 & 5/6 & 1/6 \\
 {\footnotesize *Hoàn thành: đạt số chu kỳ mục tiêu.\par}
 \end{table}
 
-Không dừng đạt 0/12 vì cả 8 lượt hoàn thành đều overshoot; có dừng đạt 6/12 (khoảng Wilson 95\%: 25--75\%), với 6 cặp có lợi, 0 cặp bất lợi và 6 cặp trung tính, $p = 0{,}031$ theo kiểm định dấu chính xác hai phía. Cơ chế dừng chuyển 6 trong 8 lượt hoàn thành nhưng overshot sang thành công, so với 9 trong 16 trên E2; hai lượt bỏ lỡ overshoot sớm nên không bắt được. Không có lượt dừng sớm nào, và bốn lượt T3 chưa hoàn thành giữ nguyên tỷ lệ hoàn thành mốc. Với 12 cặp, kết quả mang tính thăm dò nhiều hơn nhưng cũng phần nào củng cố cho lợi ích mà cơ chế dừng hành động mang lại.
+Không dừng đạt 0/12 vì cả 8 lượt hoàn thành đều overshoot; có dừng đạt 6/12 (khoảng Wilson 95\%: 25 - 75\%), với 6 cặp có lợi, 0 cặp bất lợi và 6 cặp trung tính, $p = 0{,}031$ theo kiểm định dấu chính xác hai phía. Cơ chế dừng chuyển 6 trong 8 lượt hoàn thành nhưng overshot sang thành công, so với 9 trong 16 trên E2; hai lượt bỏ lỡ overshoot sớm nên không bắt được. Không có lượt dừng sớm nào, và bốn lượt T3 chưa hoàn thành giữ nguyên tỷ lệ hoàn thành mốc. Với 12 cặp, kết quả mang tính thăm dò nhiều hơn nhưng cũng phần nào củng cố cho lợi ích mà cơ chế dừng hành động mang lại.
 
 \section{Can thiệp triệt tiêu bộ nhớ tại một truy vấn}
 \label{sec:e45-one-query}
@@ -355,12 +355,12 @@ Các phép thử cục bộ này khẳng định chính sách SmolVLA có độ 
 \toprule
 \textbf{Kiến trúc} & \textbf{Điều kiện} & \textbf{Thành công} & \textbf{Tỉ lệ} & $\mathbf{\Delta}$ \textbf{vs B0} & $\mathbf{\Delta}$ \textbf{vs F0} & \textbf{Mức độ duy trì kỹ năng} \\
 \midrule
-SmolVLA & B0     & 37/50 & 74{,}0\% & —        & —        & Chuẩn cơ sở \\
-        & F0     & 32/50 & 64{,}0\% & $-10{,}0\%$ & —        & Giảm nhẹ do tinh chỉnh \\
+SmolVLA & B0     & 37/50 & 74{,}0\% & -        & -        & Chuẩn cơ sở \\
+        & F0     & 32/50 & 64{,}0\% & $-10{,}0\%$ & -        & Giảm nhẹ do tinh chỉnh \\
         & F1-off & 23/50 & 46{,}0\% & $-28{,}0\%$ & $-18{,}0\%$ & Suy giảm mạnh ở tiếp xúc tinh vi \\
 \midrule
-X-VLA   & B0     & 47/50 & 94{,}0\% & —        & —        & Chuẩn cơ sở \\
-        & F0     & 44/50 & 88{,}0\% & $-6{,}0\%$  & —        & Duy trì ổn định \\
+X-VLA   & B0     & 47/50 & 94{,}0\% & -        & -        & Chuẩn cơ sở \\
+        & F0     & 44/50 & 88{,}0\% & $-6{,}0\%$  & -        & Duy trì ổn định \\
         & F1-off & 46/50 & 92{,}0\% & $-2{,}0\%$  & $+4{,}0\%$  & Giữ trọn vẹn kỹ năng cơ sở \\
 \bottomrule
 \end{tabular}

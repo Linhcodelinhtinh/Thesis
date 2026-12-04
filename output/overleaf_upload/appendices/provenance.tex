@@ -93,7 +93,7 @@ F0/E0 image preprocessing audit & Báo cáo kiểm định tiền xử lý ảnh
 \endgroup
 
 \clearpage
-Protocol vòng kín T1/T3 và replay author-action T7-T10 là thực nghiệm custom, không so sánh trực tiếp với điểm trong paper LIBERO-Mem. Với T8 demo\_1, raw action sau transform và initial state trùng chính xác nguồn refined; state parity trong replay bắt đầu vượt dung sai $10^{-5}$ ở bước 219. Sai khác terminal với metadata refined vẫn chưa được giải thích. Các report T8-T10 chỉ là một author-action demo/task. Bản bài báo của LIBERO-Mem được trích riêng trong danh mục tài liệu tham khảo; các phiên bản mã nguồn và dữ liệu công bố xác định chính xác các artifact được sử dụng trong nghiên cứu này.
+Protocol vòng kín T1/T3 và replay author-action T7 - T10 là thực nghiệm custom, không so sánh trực tiếp với điểm trong paper LIBERO-Mem. Với T8 demo\_1, raw action sau transform và initial state trùng chính xác nguồn refined; state parity trong replay bắt đầu vượt dung sai $10^{-5}$ ở bước 219. Sai khác terminal với metadata refined vẫn chưa được giải thích. Các report T8 - T10 chỉ là một author-action demo/task. Bản bài báo của LIBERO-Mem được trích riêng trong danh mục tài liệu tham khảo; các phiên bản mã nguồn và dữ liệu công bố xác định chính xác các artifact được sử dụng trong nghiên cứu này.
 
 \section{Bối cảnh V1}
 Ở giai đoạn V1, báo cáo nội bộ ghi 77/160 lượt thành công trên 40 tác vụ,
@@ -105,13 +105,24 @@ V1 dùng $s=50$ giữa hai lần truy vấn, còn đánh giá T1/T3 dùng $s=10$
 Khác biệt về nhịp điều khiển và tập tác vụ giới hạn khả năng đối chiếu giữa hai giai đoạn.
 
 \section{Bản kê thực nghiệm X-VLA V2 trên LIBERO-Mem}
-Chiến dịch đánh giá V2 trên mô hình X-VLA được triển khai nhằm kiểm chứng tính mở rộng kiến trúc và hiện tượng thao tác thừa chu kỳ, bao gồm 6 thực nghiệm thành phần:
+Chiến dịch đánh giá V2 trên mô hình X-VLA được triển khai nhằm kiểm chứng tính mở rộng kiến trúc và hiện tượng thao tác thừa chu kỳ, bao gồm các thực nghiệm thành phần sau:
 \begin{itemize}
     \item \textbf{D1 Parity (\texttt{xvla\_d1\_parity\_20261123})}: Kiểm tra tính tương đương luồng quan sát giữa text và shadow tại trạng thái 0 của T1 (115 bước) và T3 (404 bước). Kết quả đạt 100\% parity về truy vấn, prompt và action chunk.
     \item \textbf{D2 Cohort (\texttt{xvla\_d2\_event\_dev12\_t1\_t3\_20261123\_wsl})}: Hoàn tất 24/24 lượt chạy (12 T1, 12 T3) dưới F1-mem-on. Ghi nhận SR = 0/12, Mean SCR = 0,833 ở T1 và 0,528 ở T3; tỷ lệ overshot là 83,3\% (T1) và 33,3\% (T3).
     \item \textbf{D3/D5 Cycle Alignment (\texttt{xvla\_d3\_d5\_d2\_trace\_analysis\_20261123\_results})}: Phân tích căn chỉnh chu kỳ trên 48 vết chạy D2 (xác minh hash toàn vẹn), ghi nhận độ trễ trích xuất chu kỳ trung vị từ -7 đến -83,5 bước so với evaluator.
-    \item \textbf{Writer Halt Replay (\texttt{xvla-e2-writer-halt-replay-20261123})}: Phân tích tái lập cơ chế dừng trên 40 lượt chạy (16 hoàn tất, 16 overshot), chứng minh cơ chế dừng dựa trên sự kiện có thể cứu vãn kịp thời 5-6 lượt T1 khỏi lỗi overshoot.
-    \item \textbf{E3 Token Budget Sweep (\texttt{xvla\_e3\_token\_budget\_d2\_20261123})}: Quét 1.319 truy vấn cố định, xác lập mức ngân sách 2/3 truyền tải trọn vẹn 100\% dữ kiện (272/272 T1, 825/825 T3) với độ dài prompt 21-26 tokens.
+    \item \textbf{Writer Halt Replay (\texttt{xvla-e2-writer-halt-replay-20261123})}: Phân tích tái lập cơ chế dừng trên 40 lượt chạy (16 hoàn tất, 16 overshot), chứng minh cơ chế dừng dựa trên sự kiện có thể cứu vãn kịp thời 5 - 6 lượt T1 khỏi lỗi overshoot.
+    \item \textbf{F0 + cơ chế dừng (\texttt{xvla\_e2\_f0\_shadow\_h3\_20261202})}: 40 lượt vòng kín trên E2 với F0, bộ nhớ chạy ở chế độ giám sát không đưa vào lời nhắc và cùng quy tắc dừng kết hợp hai nguồn. Đạt 5/40 (T1 5/20, T3 0/20), 5 lượt dừng kịp lúc, 3 lượt dừng sớm và 5/40 lượt overshoot. SCR trung bình là 0,450 ở T1, 0,200 ở T3 và 0,325 trên cả hai tác vụ. Log truy vấn xác nhận F0 chỉ nhận chỉ dẫn gốc, và 40 hash trạng thái ban đầu khớp với cả F0 không dừng và F1 có dừng. Bản kê của hai lượt có dừng ghi cùng cấu hình và hash mã nguồn của cơ chế dừng.
+    \item \textbf{E3 Token Budget Sweep (\texttt{xvla\_e3\_token\_budget\_d2\_20261123})}: Quét 1.319 truy vấn cố định, xác lập mức ngân sách 2/3 truyền tải trọn vẹn 100\% dữ kiện (272/272 T1, 825/825 T3) với độ dài prompt 21 - 26 tokens.
     \item \textbf{E4/E5 Counterfactual Intervention (\texttt{xvla\_e4\_e5\_one\_query\_20261123})}: Can thiệp phản thực tế tại truy vấn 10 trên T1 state 10 (1.000 bước). Nhánh đối chứng tái lập 1.000/1.000 action; nhánh can thiệp gây sai khác ngay tại bước đầu ($L_2 = 0{,}0092$), phân kỳ hoàn toàn 990 bước tiếp theo.
 \end{itemize}
 Toàn bộ các thực nghiệm trên đều được phân loại \texttt{CUSTOM\_V2} và \texttt{NON-COMPARABLE\_OFFICIAL\_PAPER}.
+
+\section{Rà soát dương tính giả của bộ chấm LIBERO-Mem}
+Bộ đếm chu kỳ của tác giả (\texttt{libero\_kitchen\_tabletop\_manipulation.py}, hàm \texttt{\_eval\_goal}) cộng một chu kỳ khi vị từ \texttt{On} đúng trở lại với bộ đếm thời gian đúng lớn hơn 5 và bộ đếm thời gian sai lớn hơn 15. Hai bộ đếm này cộng dồn và chỉ đặt lại khi cộng chu kỳ. Rà soát ngày 02 - 03/12/2026 gồm:
+\begin{itemize}
+    \item \textbf{SmolVLA F0 E2 (\texttt{e2\_smolvla\_grasp\_replay})}: phát lại 4 lượt dương tính từ hành động đã lưu, khớp 4.004/4.004 quan sát; ghi vị trí và độ nghiêng của bát so với đĩa, tiếp xúc bát - đĩa và tiếp xúc bát với hai đệm ngón. Giữ T1 trạng thái 12; loại T1 trạng thái 4, 16 và T3 trạng thái 7.
+    \item \textbf{X-VLA B0 E2 (\texttt{xvla\_e2\_b0\_unseen\_retry3\_20261202})}: loại T1 trạng thái 8 dựa trên ảnh hai góc quay và proprioception; SR 1/40 thành 0/40.
+    \item \textbf{SmolVLA D2 (\texttt{decision\_\{shadow,event\}\_dev12\_t1\_t3\_20261120\_wsl})}: loại T1 trạng thái 5 ở chế độ giám sát và T1 trạng thái 7 ở chế độ theo sự kiện dựa trên khung hình camera và proprioception.
+    \item \textbf{X-VLA có cơ chế dừng} (E2 vòng kín, 12 cặp seen, phát lại có dừng và các điều kiện dừng ngẫu nhiên): sàng lọc bằng proprioception trên mọi chu kỳ được cộng của các lượt thành công. Mọi chu kỳ có ít nhất 17 bước kẹp đóng trong lúc \texttt{On} sai và đầu công tác nâng từ 4,6 đến 17,3~cm; không lượt nào bị loại. Các lượt này chưa được phát lại mô phỏng.
+\end{itemize}
+SCR và số lượt overshoot trong các bảng vẫn theo bộ chấm gốc.

@@ -104,11 +104,11 @@ Khi thời điểm hoàn thành $T_c$ phân tán rộng trên không gian thời
 \section{Bảng tổng hợp ngưỡng tham số hệ thống}
 \label{sec:app-threshold-table}
 
-Bảng~\ref{tab:app-unified-thresholds} tổng hợp toàn bộ các ngưỡng tham số hình học và cảm nhận bản thể được sử dụng trong các thực nghiệm của khóa luận.
+Bảng~\ref{tab:app-unified-thresholds} tổng hợp toàn bộ các ngưỡng tham số hình học và proprioception được sử dụng trong các thực nghiệm của khóa luận.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Tổng hợp các ngưỡng tham số hình học và cảm nhận bản thể}
+\caption{Tổng hợp các ngưỡng tham số hình học và proprioception}
 \label{tab:app-unified-thresholds}
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
@@ -129,31 +129,4 @@ Ngưỡng mở kẹp proprioception $\theta_g$ & $\ge 0{,}055$~m & Giao thức d
 \end{tabular}
 \par\smallskip
 {\footnotesize *Hiệu chỉnh trên tập phát triển gồm 198 quỹ đạo mẫu của tác giả LIBERO-Mem.\par}
-\end{table}
-
-\section{Dạng thông tin lịch sử trên mười tác vụ LIBERO-Mem}
-\label{sec:app-task-families}
-
-Bảng~\ref{tab:app-memory-task-families} tổng hợp nhóm năng lực bộ nhớ và các primitive lịch sử cần thiết cho mười tác vụ thuộc benchmark LIBERO-Mem.
-
-\begin{table}[htbp]
-\centering\small
-\caption{Dạng thông tin lịch sử theo tác vụ LIBERO-Mem}
-\label{tab:app-memory-task-families}
-\setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular}{|l|l|>{\raggedright\arraybackslash}p{7.5cm}|}
-\hline
-\textbf{Tác vụ} & \textbf{Nhóm năng lực} & \textbf{Primitive trừu tượng cần biểu diễn} \\ \hline
-T1 & Đơn chu kỳ (OM) & Một chu kỳ nhấc và hoàn nguyên vật thể về mốc ban đầu \\ \hline
-T2 & Tương tác trạng thái (OM) & Trạng thái tương tác tiếp xúc giữa hai vật thể \\ \hline
-T3 & Đa chu kỳ ngắn (OM, OS) & Đếm và phân biệt tiến độ ba chu kỳ thao tác lặp lại \\ \hline
-T4 & Đa chu kỳ tương tác (OM, OS) & Đếm số lần tương tác có chủ đích với vật thể \\ \hline
-T5 & Đa chu kỳ trung bình (OM, OS) & Duy trì bộ đếm sự kiện qua năm chu kỳ liên tiếp \\ \hline
-T6 & Đa chu kỳ dài (OM, OS) & Duy trì bộ đếm sự kiện qua bảy chu kỳ liên tiếp \\ \hline
-T7 & Hoán đổi không gian (OM, OR) & Theo dõi quan hệ vị trí của hai vật thể qua ba mốc hoán đổi \\ \hline
-T8 & Xoay vòng vị trí (OM, OR) & Theo dõi danh tính và vị trí của ba vật thể qua chuỗi xoay vòng \\ \hline
-T9 & Vật chứa di chuyển (OM, OO) & Duy trì quan hệ chứa khi đối tượng chứa bị di chuyển \\ \hline
-T10 & Phân biệt vật chứa (OM, OO) & Phân biệt vật chứa có chứa đồ vật với vật chứa rỗng sau che khuất \\ \hline
-\end{tabular}
 \end{table}

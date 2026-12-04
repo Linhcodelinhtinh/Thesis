@@ -83,6 +83,15 @@ For the matched F0 control use `--arm F0`, its F0 adapter, and `--memory off`.
 For the requested F0 memory-on intervention use `--memory on` and preserve its
 separate weight-arm label when interpreting results.
 
+For F0 with H3 and instruction-only prompts, use the F0 adapter with
+`--arm F0 --memory shadow --halt hold --halt-source fused
+--halt-no-support-check --freeze-detector-after-halt` and the isolated detector
+environment. The writer tracks each observation for H3. Only the original task
+instruction reaches X-VLA, and the policy rejects any different prompt. For a
+single-episode smoke rollout, use `--tasks T1 --states 9` and a fresh output
+directory. Inspect `queries.jsonl`, `memory_halt.json`, and `shadow_halt.json`
+for prompt identity, the halt decision, and the writer counters.
+
 Artifacts include manifests and source hashes, state hashes, per-observation
 memory trace, exact query strings, native raw chunks, decoded chunks, actions,
 initial/final observations, videos, per-episode summaries, and task reports.

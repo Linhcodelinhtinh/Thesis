@@ -136,6 +136,8 @@ Nguồn là kết quả nghiệm thu [paired_e2_final.json](../../experiments/ev
 | **Macro** | **F0** | **4/40** | **10%** | — | **~213 s** |
 | **Macro** | **F1** | **0/40** | **0%** | **-10% (-0,10)** | **~1.068 s** |
 
+**Rà soát dương tính theo thao tác vật lý.** Trong bốn lượt SmolVLA F0 được chấm thành công, T1 state 4 và 16 có dương tính giả do bát nghiêng hoặc xê dịch, còn T3 state 7 bị đếm dư chu kỳ. T1 state 12 có bằng chứng gắp, nâng và đưa bát về đĩa. X-VLA B0 cũng có dương tính giả ở T1 state 8. Chênh lệch −10 điểm phần trăm ở trên là chênh lệch theo scorer. Chưa có tỷ lệ vật lý đối sánh F0–F1 vì chưa kiểm tra các lượt âm tính theo cùng tiêu chí. [Hồ sơ từng lượt và logic scorer](E2_LIBERO_MEM_SUCCESS_AUDIT_2026-12-02.md)
+
 Trong stack đồng bộ E2, median wall time là khoảng 213 s/lượt với F0 và 1.066 s/lượt với F1. Các log xác nhận chênh lệch thời gian và kết quả, nhưng không đủ để kết luận nguyên nhân hiệu năng.
 
 ### Thực nghiệm E6: Đánh giá duy trì kỹ năng (Retention) trên 10 nhiệm vụ LIBERO-10

@@ -10,10 +10,11 @@ from src.models.x_vla import validate_chunk
 class XVLAMemPolicy:
     chunk_size, action_dim = 30, 7
 
-    def __init__(self, url, env, tokenizer, export, timeout=300):
+    def __init__(self, url, env, tokenizer, export, timeout=300, *, instruction_only=None):
         self.url, self.env, self.tokenizer, self.timeout = url, env, tokenizer, timeout
         self.mem_adapter_manifest = export
         self.export = export
+        self.instruction_only = instruction_only
 
     def reset(self):
         self.proprio = None
@@ -34,6 +35,8 @@ class XVLAMemPolicy:
             raise ValueError("XVLA memory runtime differs from V2 shard contract")
 
     def predict_action_chunk(self, obs, prompt):
+        if self.instruction_only is not None and prompt != self.instruction_only:
+            raise ValueError("XVLA shadow rollout requires the original instruction at every policy query")
         # Match XVLAProcessor.encode_language special tokens and length limit.
         ids = self.tokenizer(prompt, add_special_tokens=True, truncation=False)["input_ids"]
         if len(ids) > 50:
