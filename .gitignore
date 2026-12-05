@@ -38,10 +38,37 @@ experiments/pilot_sft_test*/
 *.webm
 *.png
 *.jpg
-!docs/thesis/figures/t3-ba-moc.png
-!docs/thesis/figures/t1-truy-van-som.png
-!docs/thesis/figures/t1-gap-bat.png
-!docs/thesis/figures/e6-dat-sach.png
+
+# Logs & LaTeX / Thesis rendering
+*.log
+*.lot
+*.aux
+*.bbl
+*.blg
+*.lof
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.tex
+*.bib
+render_thesis.ps1
+render_thesis.sh
+docs/thesis/
+docs/format_reference/
+output/
+scripts/package_thesis_overleaf.*
+scripts/sync_overleaf*
+tmp/
+.tmp_review/
+.tmp_review_slides/
+
+# Audit reports & data (keep scripts/ and tests/)
+docs/*AUDIT*.md
+docs/**/*audit*
+experiments/**/*audit*
 
 # OS files
 .DS_Store
